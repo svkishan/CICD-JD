@@ -1,0 +1,18 @@
+FROM jenkins/jenkins:lts
+
+USER root
+
+# Install Node.js, Docker CLI, and the missing libatomic library
+RUN apt-get update && apt-get install -y \
+    libatomic1 \
+    curl \
+    gnupg \
+    && curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
+    && apt-get install -y nodejs \
+    && apt-get install -y docker.io \
+    && rm -rf /var/lib/apt/lists/*
+
+# Fix permissions
+RUN usermod -aG docker jenkins
+
+USER jenkins
